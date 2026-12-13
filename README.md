@@ -28,10 +28,10 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 
 ## Spec checklist (docs/worldwide_agentic_web_mvp_spec.md, MVP)
 
-- [ ] `prazo_certo.network.json` (Neuro SAN data model, declarative, public GET, CORS)
-- [ ] browser runtime copied unchanged from `skills/agentify-website/runtime/`
+- [x] `prazo_certo.network.json` (Neuro SAN data model, declarative, public GET, CORS): built from `site/prazo_certo.hocon` by the skill's `build_network.mjs`, 0 errors
+- [x] browser runtime copied unchanged from `skills/agentify-website/runtime/` (`site/runtime/`)
 - [ ] chat interface + LLM/key settings (deletable profiles)
-- [ ] site actions: read-only, validated arguments
+- [x] site actions (`site/site-actions.js`): `get_site_state` and `explain_skipped_days` read, `compute_deadline` reversible write; all wrap `App.page`, `test/actions.test.js`
 - [ ] callable by peers (action bridge) + one peer call with consent card
 - [ ] English site, Portuguese toggle; video in English; screenshots
 - [ ] listed in `docs/agentic_websites.md` (PR to cognizant-ai-labs/agentic-web)

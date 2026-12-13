@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "prazo_certo",
+      "front_man": "deadline_assistant",
+      "aliases": [
+        "prazo_certo",
+        "deadline_assistant"
+      ],
+      "url": "prazo_certo"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

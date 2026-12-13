@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "prazo_certo"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

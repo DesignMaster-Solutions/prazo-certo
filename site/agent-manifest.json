@@ -1,0 +1,77 @@
+{
+  "brand": "Prazo Certo Assistant",
+  "networks": [
+    {
+      "name": "prazo_certo",
+      "front_man": "deadline_assistant",
+      "hocon": "./prazo_certo.network.json",
+      "description": "Ask when a Brazilian court deadline ends and why. The date comes from the site's calendar engine, not from the model.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Published in the DJe on 18/12/2026 in TJSP, 15 business days. When is it due?",
+        "Why is that deadline so late? Which days did not count?",
+        "Criminal case, 5 days, made available 02/03/2027. When does it end?",
+        "Can you file the petition for me in the court system?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "prazo_certo",
+    "front_man": "deadline_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5d4b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "prazo_certo",
+        "front_man": "deadline_assistant",
+        "aliases": [
+          "prazo_certo",
+          "deadline_assistant"
+        ],
+        "url": "prazo_certo"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "compute_deadline",
+      "explain_skipped_days"
+    ]
+  }
+}
