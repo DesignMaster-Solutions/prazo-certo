@@ -38,5 +38,8 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 
 ## Status
 
-Engine built (13/12/2026): `src/deadline.js`, 12/12 parity cases against the oracle (`docs/parity.md`), `npm test`.
-Next: agentic site (runtime, network.json, interface). Registration via the LLC representative pending.
+Engine built (13/12/2026): `site/deadline.js`, 12/12 parity cases against the oracle (`docs/parity.md`).
+Site built (13/12/2026): `site/index.html` + `site/app.js`. The form and the future agent call the same page
+object (`App.page.computeDeadline`, `App.page.explainSkippedDays`, `App.page.getState`); bad input is refused
+by returning `{ok:false, reason, field}` with no state change. `npm test`: 16 pass.
+Next: agentify (runtime copied unchanged, network.hocon → network.json, BYOK chat, bridge). Registration via the LLC representative pending.

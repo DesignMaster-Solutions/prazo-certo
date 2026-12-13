@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prazo Certo — Brazilian court deadlines, every skipped day shown</title>
+<meta name="description" content="Compute a Brazilian court deadline (CPC art. 219 and 224, CNJ recess, national and state holidays) and see every day that did not count. Runs in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Prazo Certo</h1>
+  <p class="lede">A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state adds holidays. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.</p>
+</header>
+<main>
+  <form id="deadline-form" novalidate>
+    <label>Made available in the court gazette (DJe)
+      <input name="madeAvailable" type="date" required value="2026-12-18"></label>
+    <label>Days
+      <input name="days" type="number" min="1" max="365" required value="15"></label>
+    <label>Counting
+      <select name="counting">
+        <option value="business">Business days (civil, CPC art. 219)</option>
+        <option value="calendar">Calendar days (criminal, CPP art. 798)</option>
+      </select></label>
+    <label>State holidays
+      <select name="uf"><option value="">National only</option></select></label>
+    <button type="submit">Compute deadline</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <p class="due-label">Last day to file</p>
+    <p class="due" data-due></p>
+    <p class="meta" data-meta></p>
+    <h2>Days that did not count</h2>
+    <ul data-skipped></ul>
+  </section>
+  <p class="note">Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md">the parity table</a>. Not legal advice; local court ordinances (portarias) are not included yet.</p>
+</main>
+<footer>Design Master Solutions LLC</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { computeDeadline } from '../src/deadline.js';
+import { computeDeadline } from '../site/deadline.js';
 
 const cases = JSON.parse(readFileSync(new URL('../parity/cases.json', import.meta.url)));
 
