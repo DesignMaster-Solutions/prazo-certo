@@ -9,35 +9,35 @@
 </head>
 <body>
 <header>
-  <h1>Prazo Certo</h1>
-  <p class="lede">A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state adds holidays. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.</p>
+  <div class="top"><h1>Prazo Certo</h1><button type="button" id="lang-toggle" lang="pt-BR">Português</button></div>
+  <p class="lede" data-i18n="lede">A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state adds holidays. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.</p>
 </header>
 <main>
   <form id="deadline-form" novalidate>
-    <label>Made available in the court gazette (DJe)
+    <label><span data-i18n="f_date">Made available in the court gazette (DJe)</span>
       <input name="madeAvailable" type="date" required value="2026-12-18"></label>
-    <label>Days
+    <label><span data-i18n="f_days">Days</span>
       <input name="days" type="number" min="1" max="365" required value="15"></label>
-    <label>Counting
+    <label><span data-i18n="f_counting">Counting</span>
       <select name="counting">
-        <option value="business">Business days (civil, CPC art. 219)</option>
-        <option value="calendar">Calendar days (criminal, CPP art. 798)</option>
+        <option value="business" data-i18n="o_business">Business days (civil, CPC art. 219)</option>
+        <option value="calendar" data-i18n="o_calendar">Calendar days (criminal, CPP art. 798)</option>
       </select></label>
-    <label>State holidays
-      <select name="uf"><option value="">National only</option></select></label>
-    <button type="submit">Compute deadline</button>
+    <label><span data-i18n="f_uf">State holidays</span>
+      <select name="uf"><option value="" data-i18n="o_national">National only</option></select></label>
+    <button type="submit" data-i18n="submit">Compute deadline</button>
   </form>
   <section id="result" hidden aria-live="polite">
-    <p class="due-label">Last day to file</p>
+    <p class="due-label" data-i18n="due_label">Last day to file</p>
     <p class="due" data-due></p>
     <p class="meta" data-meta></p>
-    <h2>Days that did not count</h2>
+    <h2 data-i18n="skipped_h">Days that did not count</h2>
     <ul data-skipped></ul>
   </section>
   <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Ask Prazo Certo</h2>
-    <p>Ask in plain words, in English or Portuguese. The assistant fills the calculator above with your case and explains which days were skipped and why; the date itself always comes from the calendar engine.</p>
-    <p class="assistant-note">Your messages and this page's result go to the LLM provider you choose in the settings below, with your own key. The calculator above works without it.</p>
+    <h2 id="assistant-heading" data-i18n="ask_h">Ask Prazo Certo</h2>
+    <p data-i18n="ask_p">Ask in plain words, in English or Portuguese. The assistant fills the calculator above with your case and explains which days were skipped and why; the date itself always comes from the calendar engine.</p>
+    <p class="assistant-note" data-i18n="ask_note">Your messages and this page's result go to the LLM provider you choose in the settings below, with your own key. The calculator above works without it.</p>
     <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the calculator directly.</p>
     <div id="agent-app">
       <div data-ns-slot="header"></div>
@@ -48,7 +48,7 @@
       <div data-ns-slot="settings"></div>
     </div>
   </section>
-  <p class="note">Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md">the parity table</a>. Not legal advice; local court ordinances (portarias) are not included yet.</p>
+  <p class="note"><span data-i18n="note_a">Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see</span> <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md" data-i18n="note_link">the parity table</a><span data-i18n="note_b">. Not legal advice; local court ordinances (portarias) are not included yet.</span></p>
 </main>
 <footer>Design Master Solutions LLC</footer>
 <script type="module" src="app.js"></script>

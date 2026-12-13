@@ -112,3 +112,5 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: nowrap; }
+#lang-toggle { font: inherit; font-size: .85rem; white-space: nowrap; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .7rem; cursor: pointer; }
