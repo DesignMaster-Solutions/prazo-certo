@@ -38,4 +38,5 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 
 ## Status
 
-Scope only (13/12/2026). Nothing built yet; registration via the LLC representative pending.
+Engine built (13/12/2026): `src/deadline.js`, 12/12 parity cases against the oracle (`docs/parity.md`), `npm test`.
+Next: agentic site (runtime, network.json, interface). Registration via the LLC representative pending.
