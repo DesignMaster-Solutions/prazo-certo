@@ -38,7 +38,7 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 - [x] callable by peers: `site/bridge/bridge-actions.js` shares `compute_deadline` and `get_site_state` as reads with every agent site (public calendar rules only, no visitor data, no shared write); each call runs the page's own `Page` on a fresh store; `test/bridge.test.js`
 - [ ] one peer call with consent card (a partner site calling `prazo_certo`)
 - [ ] English site, Portuguese toggle; video in English; screenshots
-- [ ] listed in `docs/agentic_websites.md` (PR to cognizant-ai-labs/agentic-web)
+- [ ] listed in `docs/agentic_websites.md`: PR https://github.com/cognizant-ai-labs/agentic-web/pull/216 open since 13 Dec 2026 (live `check_partner.mjs`: OK, callable from other sites)
 
 ## Status
 
