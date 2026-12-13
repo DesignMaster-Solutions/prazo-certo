@@ -16,8 +16,11 @@ state and court adds its own holidays. Counting one day wrong means the client's
   browser (CPC art. 219 business days, art. 224 start rule, CNJ recess 20/12–20/01, national and state
   holidays). The model only reads the question and explains the result, listing every skipped day.
 - **Callable by peers:** other agentic websites (a law firm site, a client's personal agent, a docket tracker)
-  call `compute_deadline` and `explain_skipped_days` through the action bridge after a consent card.
-  Read-only actions, no private data leaves the visitor's browser.
+  call `compute_deadline` and `get_site_state` through the action bridge after a consent card.
+  Read-only actions, no private data leaves the visitor's browser. `site/_headers` serves the manifest, network,
+  links and `.well-known` files with `Access-Control-Allow-Origin: *` so a browser on another site can read them
+  (`test/headers.test.js`; before 13 Dec 2026 they had no CORS header and the agentify-website `check_partner.mjs`
+  failed with 2 errors against the live site).
 - Bring your own LLM key (spec tenet three); the publisher pays for no inference.
 
 ## Measured, not described
