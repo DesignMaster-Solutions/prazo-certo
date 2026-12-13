@@ -30,7 +30,7 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 
 - [x] `prazo_certo.network.json` (Neuro SAN data model, declarative, public GET, CORS): built from `site/prazo_certo.hocon` by the skill's `build_network.mjs`, 0 errors
 - [x] browser runtime copied unchanged from `skills/agentify-website/runtime/` (`site/runtime/`)
-- [ ] chat interface + LLM/key settings (deletable profiles)
+- [x] chat interface + LLM/key settings (deletable profiles): runtime chat mounted in `site/index.html` `#assistant`, `site/site.js` from the skill template (greeting filled, no irreversible action so no dialogs), palette `--ns-primary #0b5d4b`; calculator still works if the assistant fails to boot; `test/assistant.test.js`
 - [x] site actions (`site/site-actions.js`): `get_site_state` and `explain_skipped_days` read, `compute_deadline` reversible write; all wrap `App.page`, `test/actions.test.js`
 - [ ] callable by peers (action bridge) + one peer call with consent card
 - [ ] English site, Portuguese toggle; video in English; screenshots
