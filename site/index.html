@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prazo Certo — Brazilian court deadlines, every skipped day shown</title>
-<meta name="description" content="Compute a Brazilian court deadline (CPC art. 219 and 224, CNJ recess, national and state holidays) and see every day that did not count. Runs in your browser.">
+<meta name="description" content="Compute a Brazilian court deadline (CPC art. 219 and 224, CNJ recess, national and state holidays) and see every day that did not count. The calculator runs in your browser.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,9 +34,24 @@
     <h2>Days that did not count</h2>
     <ul data-skipped></ul>
   </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Prazo Certo</h2>
+    <p>Ask in plain words, in English or Portuguese. The assistant fills the calculator above with your case and explains which days were skipped and why; the date itself always comes from the calendar engine.</p>
+    <p class="assistant-note">Your messages and this page's result go to the LLM provider you choose in the settings below, with your own key. The calculator above works without it.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the calculator directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
   <p class="note">Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md">the parity table</a>. Not legal advice; local court ordinances (portarias) are not included yet.</p>
 </main>
 <footer>Design Master Solutions LLC</footer>
 <script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>
