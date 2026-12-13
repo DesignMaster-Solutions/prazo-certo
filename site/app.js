@@ -4,7 +4,7 @@ import { computeDeadline, STATE } from './deadline.js';
 const FIELD = [[/^invalid date/, 'madeAvailable'], [/^days/, 'days'], [/^counting/, 'counting'], [/^state/, 'uf']];
 const fmt = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-class Page {
+export class Page {
   #version = 0;
   #latest = null;
 
@@ -35,8 +35,9 @@ class Page {
   }
 
   render() {
-    if (typeof document === 'undefined' || !this.#latest) return;
-    const r = this.#latest, out = document.getElementById('result');
+    const out = typeof document !== 'undefined' && document.getElementById('result');
+    if (!out || !this.#latest) return; // no page (Node, or the bridge frame)
+    const r = this.#latest;
     out.hidden = false;
     out.querySelector('[data-due]').textContent = fmt(r.due);
     out.querySelector('[data-meta]').textContent =
@@ -54,8 +55,8 @@ class Page {
 
 export class App { static page = new Page(); }
 
-if (typeof document !== 'undefined') {
-  const form = document.getElementById('deadline-form');
+const form = typeof document !== 'undefined' && document.getElementById('deadline-form');
+if (form) {
   const sel = form.elements.uf;
   for (const uf of Object.keys(STATE)) sel.append(new Option(uf, uf));
   form.addEventListener('submit', (ev) => {
