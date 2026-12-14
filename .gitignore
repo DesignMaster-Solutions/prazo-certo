@@ -1,1 +1,4 @@
 .wrangler/
+video/s[0-9].*
+video/*.aiff
+*.bak
