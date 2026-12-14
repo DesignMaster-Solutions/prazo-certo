@@ -1,0 +1,17 @@
+{"brand": "Prazo Certo · Design Master Solutions LLC · prazo-certo.designmaster.workers.dev",
+ "voice": "alan", "lang": "en", "bg": "#0f1b2d", "accent": "#0b5d4b",
+ "out": "prazo-certo-demo.mp4",
+ "scenes": [
+  {"title": "One wrong day loses the case", "shots": ["s1-form.png"],
+   "say": "A lawyer in Brazil reads a court notice on December eighteenth and has fifteen business days to answer. Prazo Certo gives the last day to file: Friday, February twelfth, twenty twenty-seven. Forty days did not count."},
+  {"title": "Every skipped day, with its reason", "shots": ["s2-result.png"],
+   "say": "Each skipped day is listed with its reason: weekends, the court recess from December twentieth to January twentieth, Christmas, New Year and Carnival. The date comes from a calendar engine in the browser. The model never decides it."},
+  {"title": "Measured against a production calculator",
+   "lines": ["12 of 12 due dates match advplan.com.br/calculadora-de-prazos", "10 of 10 business-day skip lists match, day by day"],
+   "mono_cmd": "npm test", "mono_cwd": "..", "mono_grep": ["ℹ tests", "ℹ pass", "ℹ fail"],
+   "say": "We checked it against an independent production calculator on real dates, including the recess and state holidays. Twelve of twelve due dates match, and every skipped-day list matches day by day."},
+  {"title": "An open agentic website", "shots": ["s4-assistant.png"],
+   "say": "Ask in plain words, with your own model key. And any other agentic website, like a law firm site or a client's personal agent, can call compute deadline through the open action bridge, with no private data leaving the browser."},
+  {"title": "In the language of the people who file", "shots": ["s3-pt.png"],
+   "say": "The lawyers who file are in Brazil, so one click switches the whole site to Portuguese. Prazo Certo: the right deadline, and every day that did not count."}
+ ]}

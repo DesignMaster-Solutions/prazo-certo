@@ -38,7 +38,7 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 - [x] callable by peers: `site/bridge/bridge-actions.js` shares `compute_deadline` and `get_site_state` as reads with every agent site (public calendar rules only, no visitor data, no shared write); each call runs the page's own `Page` on a fresh store; `test/bridge.test.js`
 - [ ] one peer call with consent card (a partner site calling `prazo_certo`)
 - [x] English site with a Portuguese toggle (`site/i18n.js`: `?lang=pt`, saved choice, or a `pt` browser; the engine's skip reasons keep the Portuguese legal terms; `test/i18n.test.js`)
-- [ ] video in English; screenshots
+- [x] video in English (80 s, real screenshots of the live site, result in the first 15 s): https://youtu.be/RfnKEe8tacY ; source `video/demo.json` (`demo_slides.py`), screenshots `video/s*.png`
 - [ ] listed in `docs/agentic_websites.md`: PR https://github.com/cognizant-ai-labs/agentic-web/pull/216 open since 13 Dec 2026 (live `check_partner.mjs`: OK, callable from other sites)
 
 ## Status
