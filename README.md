@@ -39,7 +39,7 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 - [ ] one peer call with consent card (a partner site calling `prazo_certo`)
 - [x] English site with a Portuguese toggle (`site/i18n.js`: `?lang=pt`, saved choice, or a `pt` browser; the engine's skip reasons keep the Portuguese legal terms; `test/i18n.test.js`)
 - [x] video in English (80 s, real screenshots of the live site, result in the first 15 s): https://youtu.be/RfnKEe8tacY ; source `video/demo.json` (`demo_slides.py`), screenshots `video/s*.png`
-- [ ] listed in `docs/agentic_websites.md`: PR https://github.com/cognizant-ai-labs/agentic-web/pull/216 open since 13 Dec 2026 (live `check_partner.mjs`: OK, callable from other sites)
+- [x] listed in `docs/agentic_websites.md`: PR https://github.com/cognizant-ai-labs/agentic-web/pull/216 approved and merged by the maintainer on 14 Dec 2026 (merge `5d81b35`); the row is line 137 of the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md), right after AccordWeb (live `check_partner.mjs`: OK, callable from other sites)
 
 ## Status
 
@@ -47,4 +47,5 @@ Engine built (13/12/2026): `site/deadline.js`, 12/12 parity cases against the or
 Site built (13/12/2026): `site/index.html` + `site/app.js`. The form and the future agent call the same page
 object (`App.page.computeDeadline`, `App.page.explainSkippedDays`, `App.page.getState`); bad input is refused
 by returning `{ok:false, reason, field}` with no state change. `npm test`: 16 pass.
-Next: agentify (runtime copied unchanged, network.hocon → network.json, BYOK chat, bridge). Registration via the LLC representative pending.
+Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). `npm test` is the gate.
+Open: one recorded peer call with the consent card; registration via the LLC representative.
