@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Front Desk: a partner site calling Prazo Certo</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:1.5rem auto;padding:0 1rem;color:#1d2a26}h1{color:#0b5d4b;margin:0 0 .25rem}</style>
+</head>
+<body>
+<h1>Office Front Desk</h1>
+<p>A second agent site. Its assistant has no calendar: for a court deadline it asks the Prazo Certo site, and only after you allow the call on the card.</p>
+<p id="assistant-status" role="status">Connecting the assistant…</p>
+<div id="agent-app">
+  <div data-ns-slot="header"></div>
+  <div data-ns-slot="chat"></div>
+  <div data-ns-slot="agents"></div>
+  <div data-ns-slot="settings"></div>
+</div>
+<script type="module">
+const base = new URL("./", import.meta.url).href;
+const status = document.querySelector("#assistant-status");
+try {
+  const { boot } = await import("./runtime/index.js");
+  await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href });
+  status.textContent = "Assistant ready.";
+} catch (e) { status.textContent = "The assistant could not load."; console.error(e); }
+</script>
+</body>
+</html>

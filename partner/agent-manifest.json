@@ -1,0 +1,61 @@
+{
+  "brand": "Office Front Desk (Prazo Certo partner demo)",
+  "networks": [
+    {
+      "name": "office_front_desk",
+      "front_man": "front_desk",
+      "hocon": "./office_front_desk.network.json",
+      "description": "A law office front desk that asks the Prazo Certo site for court deadlines, after the visitor agrees.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Published in the DJe on 18/12/2026 in TJSP, 15 business days. When is it due?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "http://localhost:11434/v1",
+    "mock": false,
+    "byok_router": "http://localhost:11434/v1"
+  },
+  "allowed_peers": [
+    "https://prazo-certo.designmaster.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Prazo Certo, after the visitor agrees."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "office_front_desk",
+        "front_man": "front_desk",
+        "aliases": [
+          "office_front_desk",
+          "front_desk"
+        ],
+        "url": "office_front_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "office_front_desk",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "office_front_desk",
+      "front_man": "front_desk",
+      "aliases": [
+        "office_front_desk",
+        "front_desk"
+      ],
+      "url": "office_front_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
