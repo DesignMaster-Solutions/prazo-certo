@@ -31,3 +31,13 @@ test('explainSkippedDays groups the skipped days by reason', () => {
   assert.equal(r.ok, true);
   assert.ok(r.groups.find((g) => g.reason.startsWith('recesso')).dates.length > 10);
 });
+
+test('the live page parity link names a table that ships in this repo, under MIT', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+  assert.match(html, /href="https:\/\/github.com\/DesignMaster-Solutions\/prazo-certo\/blob\/main\/docs\/parity.md"/);
+  const parity = readFileSync(new URL('../docs/parity.md', import.meta.url), 'utf8');
+  assert.match(parity, /12 of 12 due dates match/);
+  const license = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8');
+  assert.match(license, /^MIT License/);
+});

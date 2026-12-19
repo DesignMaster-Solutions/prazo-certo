@@ -1,7 +1,7 @@
 # Parity with an independent production calculator
 
 Oracle: https://advplan.com.br/calculadora-de-prazos (public GET, no login; returns the due date and a
-day-by-day table with the reason each day was skipped). Our engine (`src/deadline.js`, written from the
+day-by-day table with the reason each day was skipped). Our engine (`site/deadline.js`, written from the
 statutes, no oracle code) must match the due date and, for business-day terms, the exact list of skipped days.
 Every mismatch is written here with the reason, never hidden.
 

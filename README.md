@@ -2,6 +2,7 @@
 
 Entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) (Cognizant AI Lab, Mozilla, MIT NANDA).
 Entrant: Design Master Solutions LLC. Submission window: 11 Nov 2026 – 11 Jan 2027, 08:00 PT.
+License: MIT (`LICENSE`). The vendored browser runtime stays under Apache 2.0 (`site/runtime/LICENSE.txt`).
 
 ## Who and what hurts
 
@@ -46,6 +47,6 @@ recess and state holidays. The match rate and every mismatch go in `docs/parity.
 Engine built (13/12/2026): `site/deadline.js`, 12/12 parity cases against the oracle (`docs/parity.md`).
 Site built (13/12/2026): `site/index.html` + `site/app.js`. The form and the future agent call the same page
 object (`App.page.computeDeadline`, `App.page.explainSkippedDays`, `App.page.getState`); bad input is refused
-by returning `{ok:false, reason, field}` with no state change. `npm test`: 16 pass.
-Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). `npm test` is the gate.
-Open: one recorded peer call with the consent card; registration via the LLC representative.
+by returning `{ok:false, reason, field}` with no state change.
+Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). Peer call with the consent card recorded (15/12/2026). Source is public under the MIT license so the parity table linked from the live site can be read. `npm test`: 35 pass.
+Open: Devpost Join and submission via the LLC representative, until 11 Jan 2027 08:00 PT.
