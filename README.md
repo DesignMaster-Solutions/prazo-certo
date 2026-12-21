@@ -8,14 +8,16 @@ License: MIT (`LICENSE`). The vendored browser runtime stays under Apache 2.0 (`
 
 A Brazilian lawyer reads a court publication on 18 December and has 15 business days to answer.
 Courts stop counting from 20 December to 20 January, Saturdays and Sundays never count, and each
-state and court adds its own holidays. Counting one day wrong means the client's case is lost.
+state, court and city closes on days of its own. Counting one day wrong means the client's case is lost.
+That 18 December publication is due on **12 February** in most of the state, **15 February** in the capital's civil courts
+and **17 or 18 February** in the labour court of the same city.
 
 ## What the site does
 
 - A visitor (lawyer, paralegal, the client) asks in plain words: "published 18/12/2026 in TJSP, 15 business days, when is it due?"
 - **Code decides, the model explains:** the due date is computed by a deterministic calendar engine in the
   browser (CPC art. 219 business days, art. 224 start rule, CNJ recess 20/12–20/01, national and state
-  holidays). The model only reads the question and explains the result, listing every skipped day.
+  holidays, and the days TJSP and TRT2 close in 2027, by city). The model only reads the question and explains the result, listing every skipped day.
 - **Callable by peers:** other agentic websites (a law firm site, a client's personal agent, a docket tracker)
   call `compute_deadline` and `get_site_state` through the action bridge after a consent card.
   Read-only actions, no private data leaves the visitor's browser. `site/_headers` serves the manifest, network,
@@ -28,7 +30,11 @@ state and court adds its own holidays. Counting one day wrong means the client's
 
 The engine is checked case by case against an independent production calculator
 (advplan.com.br/calculadora-de-prazos, public, no login) on real publication dates, including the
-recess and state holidays. The match rate and every mismatch go in `docs/parity.md`.
+recess and state holidays: 12 of 12 match. That agreement hid a gap both shared: the days a court closes on its own.
+Since 21 Dec 2026 the engine carries the TJSP and TRT2 calendars for 2027, copied from the acts themselves, and 2,170 due
+dates (2 courts, 32 cities) match a numpy count that reads the acts' text and never touches the engine. In TJSP those days
+move 84 of the 242 possible 15-day due dates of the year. When the court is not named, the answer lists where else the same
+period ends on another day. Sources, table and limits: `docs/parity.md`.
 
 ## Spec checklist (docs/worldwide_agentic_web_mvp_spec.md, MVP)
 
@@ -48,5 +54,5 @@ Engine built (13/12/2026): `site/deadline.js`, 12/12 parity cases against the or
 Site built (13/12/2026): `site/index.html` + `site/app.js`. The form and the future agent call the same page
 object (`App.page.computeDeadline`, `App.page.explainSkippedDays`, `App.page.getState`); bad input is refused
 by returning `{ok:false, reason, field}` with no state change.
-Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). Peer call with the consent card recorded (15/12/2026). Source is public under the MIT license so the parity table linked from the live site can be read. `npm test`: 35 pass.
+Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). Peer call with the consent card recorded (15/12/2026). Source is public under the MIT license so the parity table linked from the live site can be read. TJSP and TRT2 court calendars, with `court` and `city` open to peer sites too (21/12/2026). `npm test`: 44 pass.
 Open: Devpost Join and submission via the LLC representative, until 11 Jan 2027 08:00 PT.

@@ -30,8 +30,36 @@ CPP calendar days with the end moved off a non-business day.
 
 The test was seen failing: removing Corpus Christi from the engine fails `parity corpus-christi-sp`.
 
+## Court calendars (21/12/2026): 2,170 of 2,170 due dates match a separate count
+
+The 12 cases above agree with the oracle on national and state holidays only. Neither side knew the days a court closes on
+its own: the oracle answers 3 June for `corpus-christi-sp`, and TJSP has no court business on 28 May. In TJSP the court
+calendar moves **84 of the 242** possible 15-business-day due dates for acts made available from 17 Dec 2026 to 19 Nov 2027,
+and 140 of 242 in TRT2.
+
+| made available, days | state holidays only | TJSP | TJSP, capital | TRT2 | TRT2, capital |
+|---|---|---|---|---|---|
+| 2026-12-18, 15 | 2027-02-12 | 2027-02-12 | 2027-02-15 | 2027-02-17 | 2027-02-18 |
+| 2027-03-24, 10 | 2027-04-09 | 2027-04-12 | 2027-04-12 | 2027-04-12 | 2027-04-12 |
+| 2027-05-25, 5 | 2027-06-03 | 2027-06-04 | 2027-06-04 | 2027-06-04 | 2027-06-04 |
+
+Sources, with the text kept in `parity/acts/`:
+
+- TJSP: Provimento CSM 2850/2026, 16 Nov 2026 (text as reproduced by Portal do RI; the court's own copy was not opened).
+- TRT2: Portaria GP 19/2026, from the [court's repository](https://basis.trt2.jus.br/handle/123456789/18580). Its sole
+  paragraph applies CPC 219 and 224 §1 to the days in the annex, which lists 32 cities.
+- TRT2: Portaria GP/CR 30/2026, periods suspended on 21 and 22 Jan 2027
+  ([court notice](https://ww2.trt2.jus.br/noticias/noticias/noticia/2a-regiao-prorroga-suspensao-de-prazos-processuais-ate-22-de-janeiro)).
+
+`parity/court_due.py` reads the closed days from those texts and counts with numpy, without the engine:
+`uv run --no-project --with numpy python3 parity/court_due.py`, then `npm test`. Taking 28 May out of `site/courts.js` fails the test.
+
 ## Not covered yet
 
 - States other than SP and RJ are rejected with an explicit error, not silently counted as national-only.
-- Court-specific suspensions (portarias by comarca) are not modelled; the oracle includes them when a comarca is given.
+- Courts other than TJSP and TRT2, municipal holidays outside the capital for TJSP, and any closure ordered after these
+  acts. A day missing from the calendar makes the date too early, not too late.
+- Ash Wednesday (10 Feb 2027) at TJSP: the act opens the courts later that day, and CPC 224 §1 may move a period that
+  starts or ends on it. The engine counts it, which gives the earlier date.
+- TRT2's two extra days (21 and 22 Jan 2027) do not apply to urgent measures and precatórios; the skipped day says so.
 - CPP terms that cross the recess, and CPP publication on a Friday, have no oracle case yet.

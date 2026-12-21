@@ -10,7 +10,7 @@
 <body>
 <header>
   <div class="top"><h1>Prazo Certo</h1><button type="button" id="lang-toggle" lang="pt-BR">Português</button></div>
-  <p class="lede" data-i18n="lede">A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state adds holidays. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.</p>
+  <p class="lede" data-i18n="lede">A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state, court and city closes on days of its own. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.</p>
 </header>
 <main>
   <form id="deadline-form" novalidate>
@@ -25,12 +25,17 @@
       </select></label>
     <label><span data-i18n="f_uf">State holidays</span>
       <select name="uf"><option value="" data-i18n="o_national">National only</option></select></label>
+    <label><span data-i18n="f_court">Court calendar 2027</span>
+      <select name="court"><option value="" data-i18n="o_nocourt">Not chosen</option></select></label>
+    <label><span data-i18n="f_city">City of the court</span>
+      <select name="city" disabled><option value="" data-i18n="o_nocity">Another city, or not sure</option></select></label>
     <button type="submit" data-i18n="submit">Compute deadline</button>
   </form>
   <section id="result" hidden aria-live="polite">
     <p class="due-label" data-i18n="due_label">Last day to file</p>
     <p class="due" data-due></p>
     <p class="meta" data-meta></p>
+    <div class="elsewhere" data-elsewhere></div>
     <h2 data-i18n="skipped_h">Days that did not count</h2>
     <ul data-skipped></ul>
   </section>
@@ -48,7 +53,7 @@
       <div data-ns-slot="settings"></div>
     </div>
   </section>
-  <p class="note"><span data-i18n="note_a">Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see</span> <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md" data-i18n="note_link">the parity table</a><span data-i18n="note_b">. Not legal advice; local court ordinances (portarias) are not included yet.</span></p>
+  <p class="note"><span data-i18n="note_a">Court calendars come from the acts that close the courts in 2027: Provimento CSM 2850/2026 (TJSP), Portarias GP 19/2026 and GP/CR 30/2026 (TRT2). 2,170 due dates match a separate count, see</span> <a href="https://github.com/DesignMaster-Solutions/prazo-certo/blob/main/docs/parity.md" data-i18n="note_link">how it was checked</a><span data-i18n="note_b">. Not legal advice. Closures of other courts and later local ordinances are not included.</span></p>
 </main>
 <footer>Design Master Solutions LLC</footer>
 <script type="module" src="app.js"></script>

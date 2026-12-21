@@ -2,7 +2,7 @@
 export const TEXT = {
   en: {
     toggle: 'Português',
-    lede: "A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state adds holidays. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.",
+    lede: "A lawyer in Brazil reads a publication on 18 December and has 15 business days. Courts stop from 20 December to 20 January, weekends never count, and each state, court and city closes on days of its own. One wrong day loses the client's case. Here the date is computed by code, and every skipped day is listed with its reason.",
     f_date: 'Made available in the court gazette (DJe)',
     f_days: 'Days',
     f_counting: 'Counting',
@@ -10,19 +10,23 @@ export const TEXT = {
     o_calendar: 'Calendar days (criminal, CPP art. 798)',
     f_uf: 'State holidays',
     o_national: 'National only',
+    f_court: 'Court calendar 2027',
+    o_nocourt: 'Not chosen',
+    f_city: 'City of the court',
+    o_nocity: 'Another city, or not sure',
     submit: 'Compute deadline',
     due_label: 'Last day to file',
     skipped_h: 'Days that did not count',
     ask_h: 'Ask Prazo Certo',
     ask_p: 'Ask in plain words, in English or Portuguese. The assistant fills the calculator above with your case and explains which days were skipped and why; the date itself always comes from the calendar engine.',
     ask_note: "Your messages and this page's result go to the LLM provider you choose in the settings below, with your own key. The calculator above works without it.",
-    note_a: 'Checked case by case against an independent production calculator: 12 of 12 deadlines identical, see',
-    note_link: 'the parity table',
-    note_b: '. Not legal advice; local court ordinances (portarias) are not included yet.',
+    note_a: 'Court calendars come from the acts that close the courts in 2027: Provimento CSM 2850/2026 (TJSP), Portarias GP 19/2026 and GP/CR 30/2026 (TRT2). 2,170 due dates match a separate count, see',
+    note_link: 'how it was checked',
+    note_b: '. Not legal advice. Closures of other courts and later local ordinances are not included.',
   },
   pt: {
     toggle: 'English',
-    lede: 'O advogado lê a publicação em 18 de dezembro e tem 15 dias úteis. Os tribunais param de 20 de dezembro a 20 de janeiro, fim de semana nunca conta e cada estado soma os seus feriados. Um dia errado perde a causa do cliente. Aqui a data sai do código, e cada dia pulado aparece com o motivo.',
+    lede: 'O advogado lê a publicação em 18 de dezembro e tem 15 dias úteis. Os tribunais param de 20 de dezembro a 20 de janeiro, fim de semana nunca conta e cada estado, tribunal e cidade fecha em dias próprios. Um dia errado perde a causa do cliente. Aqui a data sai do código, e cada dia pulado aparece com o motivo.',
     f_date: 'Disponibilizado no Diário da Justiça (DJe)',
     f_days: 'Dias',
     f_counting: 'Contagem',
@@ -30,15 +34,19 @@ export const TEXT = {
     o_calendar: 'Dias corridos (penal, CPP art. 798)',
     f_uf: 'Feriados estaduais',
     o_national: 'Só nacionais',
+    f_court: 'Calendário do tribunal 2027',
+    o_nocourt: 'Não escolhido',
+    f_city: 'Cidade do juízo',
+    o_nocity: 'Outra cidade ou não sei',
     submit: 'Calcular prazo',
     due_label: 'Último dia para protocolar',
     skipped_h: 'Dias que não contaram',
     ask_h: 'Pergunte ao Prazo Certo',
     ask_p: 'Pergunte do seu jeito, em português ou inglês. O assistente preenche a calculadora acima com o seu caso e explica quais dias foram pulados e por quê; a data sempre sai do motor de calendário.',
     ask_note: 'Suas mensagens e o resultado desta página vão ao provedor de IA que você escolher nas configurações abaixo, com a sua própria chave. A calculadora acima funciona sem ele.',
-    note_a: 'Conferido caso a caso com uma calculadora independente em produção: 12 de 12 prazos idênticos, veja',
-    note_link: 'a tabela de paridade',
-    note_b: '. Não é consultoria jurídica; portarias locais dos tribunais ainda não estão incluídas.',
+    note_a: 'Os calendários vêm dos atos que fecham os tribunais em 2027: Provimento CSM 2850/2026 (TJSP), Portarias GP 19/2026 e GP/CR 30/2026 (TRT2). 2.170 vencimentos batem com uma contagem separada, veja',
+    note_link: 'como foi conferido',
+    note_b: '. Não é consultoria jurídica. Fechamentos de outros tribunais e portarias locais posteriores não estão incluídos.',
   },
 };
 
@@ -61,6 +69,16 @@ export function metaLine(r, l = current) {
   return l === 'pt'
     ? `Publicado ${fmt(r.published, l)} · contagem começa ${fmt(r.start, l)} · ${n} dias não contados`
     : `Published ${fmt(r.published, l)} · counting starts ${fmt(r.start, l)} · ${n} days skipped`;
+}
+
+// What the visitor must know next to the date: other São Paulo calendars that end the period on another day.
+export function noteLines(r, l = current) {
+  const pt = l === 'pt', out = [];
+  if (r.elsewhere?.length) out.push(pt ? 'Mesmo prazo, outro calendário:' : 'Same period, another calendar:');
+  for (const e of r.elsewhere || []) out.push(`${fmt(e.due, l)}: ${e.where.join(', ')}`);
+  if (!r.query?.court) out.push(pt ? 'Nenhum calendário de tribunal escolhido: os dias em que só o tribunal fecha não foram descontados.' : 'No court calendar chosen: days when only the court is closed were counted.');
+  else if (!r.courtCalendarComplete) out.push(pt ? 'O calendário do tribunal lido aqui cobre só 2027: confira os dias fechados fora desse ano.' : 'The court calendar read here covers 2027 only: check the closed days outside that year.');
+  return out;
 }
 
 export function setLang(l, onChange) {

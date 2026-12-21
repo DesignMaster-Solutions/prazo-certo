@@ -37,21 +37,23 @@ const inRecess = (t) => { const md = iso(t).slice(5); return md >= '12-20' || md
 const weekend = (t) => { const w = new Date(t).getUTCDay(); return w === 0 ? 'domingo' : w === 6 ? 'sábado' : null; };
 
 // Reason a day does not count, or null when it counts.
-function offReason(t, uf, recess) {
-  return weekend(t) || holiday(t, uf) || (recess && inRecess(t) ? 'recesso forense (20/12 a 20/01)' : null);
+// local: [{date:'YYYY-MM-DD', reason, countingOnly?}] from courts.js; countingOnly = periods stop but the court is open.
+function offReason(t, uf, recess, local) {
+  const l = local.find((h) => h.date === iso(t) && (recess || !h.countingOnly));
+  return weekend(t) || holiday(t, uf) || (recess && inRecess(t) ? 'recesso forense (20/12 a 20/01)' : null) || l?.reason || null;
 }
 
 /**
- * @param {{madeAvailable:string, days:number, counting?:'business'|'calendar', uf?:string}} q
+ * @param {{madeAvailable:string, days:number, counting?:'business'|'calendar', uf?:string, local?:object[]}} q
  * @returns {{published:string, start:string, due:string, skipped:{date:string, reason:string}[]}}
  */
-export function computeDeadline({ madeAvailable, days, counting = 'business', uf = '' }) {
+export function computeDeadline({ madeAvailable, days, counting = 'business', uf = '', local = [] }) {
   if (!Number.isInteger(days) || days < 1 || days > 365) throw new Error('days must be an integer 1-365');
   if (!['business', 'calendar'].includes(counting)) throw new Error('counting must be business or calendar');
   if (uf && !STATE[uf]) throw new Error(`state ${uf} not supported yet (supported: ${Object.keys(STATE).join(', ')})`);
   const skipped = [];
   const next = (t, recess) => { // first counting day after t, logging the skipped ones
-    for (t += DAY; ; t += DAY) { const r = offReason(t, uf, recess); if (!r) return t; skipped.push({ date: iso(t), reason: r }); }
+    for (t += DAY; ; t += DAY) { const r = offReason(t, uf, recess, local); if (!r) return t; skipped.push({ date: iso(t), reason: r }); }
   };
   const published = next(parse(madeAvailable), false); // Lei 11.419 art. 4 §3: first business day after availability
   const business = counting === 'business';
@@ -61,6 +63,6 @@ export function computeDeadline({ madeAvailable, days, counting = 'business', uf
     if (business) due = next(due, true);
     else { due += DAY; }
   }
-  if (!business && offReason(due, uf, false)) due = next(due, false); // CPP 798 §3: ends on a non-business day → next one
+  if (!business && offReason(due, uf, false, local)) due = next(due, false); // CPP 798 §3: ends on a non-business day → next one
   return { published: iso(published), start: iso(start), due: iso(due), skipped };
 }

@@ -33,5 +33,5 @@ test('bridge refuses bad input with a reason and the field', async () => {
 
 test('bridge state carries no visitor data', async () => {
   const s = await shared.get('get_site_state').execute({});
-  assert.deepEqual(Object.keys(s).sort(), ['supportedStates']);
+  assert.deepEqual(Object.keys(s).sort(), ['supportedCourts', 'supportedStates']);
 });

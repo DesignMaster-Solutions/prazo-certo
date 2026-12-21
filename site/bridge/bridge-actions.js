@@ -37,12 +37,15 @@ class BridgeActions {
   static readStateAction(own) {
     return {
       name: own.name,
-      description: "Read the states with local holidays this site supports. Changes nothing.",
+      description: "Read the states and the court calendars (with their cities) this site supports. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
       inputSchema: own.inputSchema,
-      execute: () => ({ supportedStates: new Page().getState().supportedStates }),
+      execute: () => {
+        const { supportedStates, supportedCourts } = new Page().getState();
+        return { supportedStates, supportedCourts };
+      },
     };
   }
 }
