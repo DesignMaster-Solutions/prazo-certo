@@ -32,7 +32,7 @@ export class Page {
 
   computeDeadline({ madeAvailable, days, counting = 'business', uf = '', court = '', city = '' }) {
     let result;
-    if (court && !uf) uf = 'SP'; // both courts sit in São Paulo
+    if (court && !uf) uf = 'SP'; // TJSP and TRT2 sit in São Paulo; TRF3 here means its courts in that state
     try {
       const local = localDays(court, city);
       if (court && uf !== 'SP') throw new Error(`court ${court} sits in SP, not in ${uf}`);

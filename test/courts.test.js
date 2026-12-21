@@ -21,9 +21,9 @@ test('the page offers exactly the cities named in the act', () => {
 test('SP without a court says where the same period ends on another day', () => {
   const r = ask({ uf: 'SP' }).result;
   assert.equal(r.due, '2027-02-12');
-  assert.deepEqual(r.elsewhere.find((e) => e.due === '2027-02-15').where, ['TJSP (São Paulo)']);
+  assert.deepEqual(r.elsewhere.find((e) => e.due === '2027-02-15').where, ['TJSP (São Paulo)', 'TRF3 (São Paulo)']);
   assert.ok(r.elsewhere.find((e) => e.where.includes('TRT2')));
-  assert.match(noteLines(r, 'en').join('\n'), /Mon, 15 Feb 2027: TJSP \(São Paulo\)[\s\S]*No court calendar chosen/);
+  assert.match(noteLines(r, 'en').join('\n'), /Mon, 15 Feb 2027: TJSP \(São Paulo\), TRF3 \(São Paulo\)[\s\S]*No court calendar chosen/);
   assert.match(noteLines(r, 'pt').join('\n'), /Mesmo prazo/);
 });
 test('the answer for a named court and city stands alone', () => {
