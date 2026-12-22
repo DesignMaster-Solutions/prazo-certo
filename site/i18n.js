@@ -1,4 +1,4 @@
-// English / Portuguese toggle. The engine's skip reasons stay in Portuguese: they are the legal terms.
+// English / Portuguese toggle. The engine and the agent actions keep the Portuguese legal terms; the page translates them.
 export const TEXT = {
   en: {
     toggle: 'Português',
@@ -70,6 +70,18 @@ export function metaLine(r, l = current) {
     ? `Publicado ${fmt(r.published, l)} · contagem começa ${fmt(r.start, l)} · ${n} dias não contados`
     : `Published ${fmt(r.published, l)} · counting starts ${fmt(r.start, l)} · ${n} days skipped`;
 }
+
+const REASON_EN = [['sábado', 'Saturday'], ['domingo', 'Sunday'], ['recesso forense (20/12 a 20/01)', 'court recess (20 Dec to 20 Jan)'],
+  ['feriado nacional', 'national holiday'], ['feriado estadual', 'state holiday'], ['feriado municipal', 'city holiday'],
+  ['sem expediente', 'court closed'], ['prazos suspensos (não vale para medidas de urgência nem precatórios)', 'periods suspended (not for urgent measures or court-ordered government payments)'],
+  ['Confraternização Universal', "New Year's Day"], ['Dia do Trabalho', 'Labour Day'], ['Independência', 'Independence Day'],
+  ['Nossa Senhora Aparecida', 'Our Lady of Aparecida'], ['Finados', "All Souls' Day"], ['Proclamação da República', 'Republic Day'],
+  ['Consciência Negra (Lei 14.759/2023)', 'Black Awareness Day (Law 14.759/2023)'], ['Natal', 'Christmas'],
+  ['Revolução Constitucionalista', '1932 Constitutionalist Revolution'], ['São Jorge', "Saint George's Day"],
+  ['Carnaval (segunda)', 'Carnival (Monday)'], ['Carnaval (terça)', 'Carnival (Tuesday)'], ['Sexta-feira Santa', 'Good Friday'],
+  [' e CJF3R', ' and CJF3R']];
+
+export const reasonText = (r, l = current) => l === 'pt' ? r : REASON_EN.reduce((t, [pt, en]) => t.replace(pt, en), r);
 
 // What the visitor must know next to the date: other São Paulo calendars that end the period on another day.
 export function noteLines(r, l = current) {

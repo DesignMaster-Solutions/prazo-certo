@@ -1,0 +1,78 @@
+{
+ "brand": "Prazo Certo · Design Master Solutions LLC · prazo-certo.designmaster.workers.dev",
+ "voice": "alan",
+ "lang": "en",
+ "bg": "#0f1b2d",
+ "accent": "#0b5d4b",
+ "out": "prazo-certo-demo-v2.mp4",
+ "scenes": [
+  {
+   "title": "One notice, two last days to file",
+   "lines": [
+    "Notice of 18 Dec 2026, 15 business days",
+    "",
+    "Most state courts: 12 February",
+    "City of São Paulo: 15 February"
+   ],
+   "clip": "a.mp4",
+   "clip_x": 960,
+   "say": "On December eighteenth, a lawyer in Brazil receives a court notice, with fifteen business days to answer. In most São Paulo state courts, the last day is February twelfth. In the capital, it is February fifteenth. Count one day wrong, and the client loses the case."
+  },
+  {
+   "title": "Another court, another date",
+   "lines": [
+    "Labour court, same city: 18 February",
+    "",
+    "Every skipped day has its reason",
+    "Code sets the date, never the model"
+   ],
+   "clip": "b.mp4",
+   "clip_x": 960,
+   "say": "The labour court in the same city closes on days of its own, so the same notice ends on February eighteenth. Every day that did not count is listed with its reason. The date comes from a calendar engine in the browser. The model never decides it.",
+   "clip_from": 2,
+   "clip_to": 11.4
+  },
+  {
+   "title": "Other agent sites can ask it",
+   "lines": [
+    "A law office reception",
+    "with no calendar of its own",
+    "",
+    "The visitor allows the call",
+    "Prazo Certo returns the date"
+   ],
+   "shots": [
+    "card.png"
+   ],
+   "say": "Prazo Certo is part of the open agentic web. Here is another website, the reception of a law office. It has no calendar. It asks the visitor for permission, calls Prazo Certo, and gets the date back."
+  },
+  {
+   "title": "2,294 due dates, checked twice",
+   "lines": [
+    "3 courts, 32 cities, closing days read from the text of the 2027 acts",
+    "2,294 of 2,294 match a separate count that never touches our engine"
+   ],
+   "mono_cmd": "npm test",
+   "mono_cwd": "../..",
+   "mono_grep": [
+    "ℹ tests",
+    "ℹ pass",
+    "ℹ fail"
+   ],
+   "say": "We read the closing days from the text of each court's act. Then we counted the same periods again, with another program that never touches our engine. More than two thousand due dates, and every single one matches."
+  },
+  {
+   "title": "In the language of the people who file",
+   "lines": [
+    "One click to Portuguese",
+    "",
+    "Ask in plain words,",
+    "with your own model key"
+   ],
+   "clip": "c.mp4",
+   "clip_x": 960,
+   "say": "Brazilian lawyers work in Portuguese, so one click translates the whole site. You can also ask in plain words, with your own model key. Prazo Certo. The right last day, for the right court.",
+   "clip_from": 1.6
+  }
+ ]
+}

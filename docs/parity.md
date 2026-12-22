@@ -1,4 +1,6 @@
-# Parity with an independent production calculator
+# Parity with a separate production calculator
+
+Disclosure: AdvPlan, the calculator used as oracle, is a legal product our own team works on. Its code is not shared with this engine.
 
 Oracle: https://advplan.com.br/calculadora-de-prazos (public GET, no login; returns the due date and a
 day-by-day table with the reason each day was skipped). Our engine (`site/deadline.js`, written from the

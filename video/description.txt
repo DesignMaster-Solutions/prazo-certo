@@ -1,7 +1,10 @@
-Prazo Certo: Brazilian court deadlines as an open agentic website. Entry for the Open Agentic Web Challenge (Cognizant AI Lab, Mozilla, MIT NANDA) by Design Master Solutions LLC.
+Prazo Certo: Brazilian court deadlines as an open agentic website. Entry for the Open Agentic Web Challenge by Design Master Solutions LLC.
 
-A lawyer in Brazil reads a court notice on 18 December and has 15 business days. Prazo Certo computes the last day to file (Fri, 12 Feb 2027) and lists the 40 days that did not count: weekends, the CNJ court recess (20/12 to 20/01), national and state holidays. The date comes from a deterministic calendar engine in the browser; the model only explains it.
+A lawyer in Brazil receives a court notice on 18 December 2026 and has 15 business days. The last day to file is 12 February 2027 in most São Paulo state courts, 15 February in the capital and 18 February in the labour court of the same city. Prazo Certo computes the date for the right court and lists every day that did not count, with its reason. The date comes from a calendar engine in the browser; the model never decides it. Other agent websites can ask it for a date after the visitor allows the call.
 
-Measured: 12 of 12 due dates and 10 of 10 business-day skip lists match an independent production calculator (advplan.com.br/calculadora-de-prazos).
+Measured: 2,294 of 2,294 due dates (3 courts, 32 cities) match a separate count that never touches our engine.
+
+Narration: synthetic voice, cloned from the author's own.
 
 Live: https://prazo-certo.designmaster.workers.dev
+Code: https://github.com/DesignMaster-Solutions/prazo-certo

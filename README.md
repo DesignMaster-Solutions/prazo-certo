@@ -28,7 +28,7 @@ and **17 or 18 February** in the labour court of the same city.
 
 ## Measured, not described
 
-The engine is checked case by case against an independent production calculator
+The engine is checked case by case against a separate production calculator, from AdvPlan, a legal product our own team works on; the code is not shared
 (advplan.com.br/calculadora-de-prazos, public, no login) on real publication dates, including the
 recess and state holidays: 12 of 12 match. That agreement hid a gap both shared: the days a court closes on its own.
 Since 21 Dec 2026 the engine carries the TJSP, TRT2 and TRF3 calendars for 2027, copied from the acts themselves, and 2,294 due
@@ -44,8 +44,9 @@ period ends on another day. Sources, table and limits: `docs/parity.md`.
 - [x] site actions (`site/site-actions.js`): `get_site_state` and `explain_skipped_days` read, `compute_deadline` reversible write; all wrap `App.page`, `test/actions.test.js`
 - [x] callable by peers: `site/bridge/bridge-actions.js` shares `compute_deadline` and `get_site_state` as reads with every agent site (public calendar rules only, no visitor data, no shared write); each call runs the page's own `Page` on a fresh store; `test/bridge.test.js`
 - [x] one peer call with consent card (15 Dec 2026): `partner/` is a second agent site (Office Front Desk, served on `localhost:8090`) whose only tool is `https://prazo-certo.designmaster.workers.dev/prazo_certo`. Asked "Published in the DJe on 18/12/2026 in TJSP, 15 business days. When is it due?", it showed the card ([screenshot](docs/peer-call/1-consent-card.png)); after Allow the browser fetched the live network, ran it locally, `website_compute_deadline` ran on the partner's origin and the answer came back: **12 February 2027**, the same date as the engine and `test/bridge.test.js` ([screenshot](docs/peer-call/2-answer.png)). Model: qwen2.5:7b on a local Ollama (no paid key), 273 s end to end on CPU. Limit seen: the 7B model's prose list of skipped days was wrong (it names 29 February 2027); the date itself came from the engine. The calculator's own skipped-days list is the source to trust. `test/partner.test.js` guards the partner network and its peer allow-list.
-- [x] English site with a Portuguese toggle (`site/i18n.js`: `?lang=pt`, saved choice, or a `pt` browser; the engine's skip reasons keep the Portuguese legal terms; `test/i18n.test.js`)
-- [x] video in English (80 s, real screenshots of the live site, result in the first 15 s): https://youtu.be/RfnKEe8tacY ; source `video/demo.json` (`demo_slides.py`), screenshots `video/s*.png`
+- [x] English site with a Portuguese toggle (`site/i18n.js`: `?lang=pt`, saved choice, or a `pt` browser; the reasons of the skipped days are shown in English too, while the engine and the agent actions keep the Portuguese legal terms; `test/i18n.test.js`)
+- [x] video in English (82 s, the site recorded in a browser, three courts and three last days): https://youtu.be/4Z0RDaxTjFE ; source `video/v2/demo.json` (`demo_slides.py`). It replaces the 14 Dec video, which gave 12 February for every São Paulo court
+- [x] Devpost text, screenshots and test steps ready to paste: [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 - [x] listed in `docs/agentic_websites.md`: PR https://github.com/cognizant-ai-labs/agentic-web/pull/216 approved and merged by the maintainer on 14 Dec 2026 (merge `5d81b35`); the row is line 137 of the [official list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md), right after AccordWeb (live `check_partner.mjs`: OK, callable from other sites)
 
 ## Status
@@ -54,5 +55,5 @@ Engine built (13/12/2026): `site/deadline.js`, 12/12 parity cases against the or
 Site built (13/12/2026): `site/index.html` + `site/app.js`. The form and the future agent call the same page
 object (`App.page.computeDeadline`, `App.page.explainSkippedDays`, `App.page.getState`); bad input is refused
 by returning `{ok:false, reason, field}` with no state change.
-Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). Peer call with the consent card recorded (15/12/2026). Source is public under the MIT license so the parity table linked from the live site can be read. TJSP, TRT2 and TRF3 court calendars, with `court` and `city` open to peer sites too (21/12/2026). `npm test`: 44 pass.
+Agentified (13/12/2026): runtime copied unchanged, network.json built, BYOK chat, action bridge with CORS. Portuguese toggle and English video (14/12/2026). Listed in the official directory (14/12/2026, PR #216 merged). Peer call with the consent card recorded (15/12/2026). Source is public under the MIT license so the parity table linked from the live site can be read. TJSP, TRT2 and TRF3 court calendars, with `court` and `city` open to peer sites too (21/12/2026). `npm test`: 45 pass.
 Open: Devpost Join and submission via the LLC representative, until 11 Jan 2027 08:00 PT.

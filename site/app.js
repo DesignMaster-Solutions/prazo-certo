@@ -1,7 +1,7 @@
 // Page object for Prazo Certo: the form and the agent call the same operations (agentify-website step 4).
 import { computeDeadline, STATE } from './deadline.js';
 import { COURTS, localDays } from './courts.js';
-import { fmt, metaLine, noteLines, initLang } from './i18n.js';
+import { fmt, metaLine, noteLines, reasonText, initLang } from './i18n.js';
 
 const FIELD = [[/^invalid date/, 'madeAvailable'], [/^days/, 'days'], [/^counting/, 'counting'], [/^state/, 'uf'], [/^court/, 'court'], [/^city/, 'city']];
 
@@ -75,7 +75,7 @@ export class Page {
     list.replaceChildren(...this.explainSkippedDays().groups.map((g) => {
       const li = document.createElement('li');
       li.innerHTML = `<strong></strong> <span></span>`;
-      li.firstChild.textContent = `${g.reason} (${g.dates.length})`;
+      li.firstChild.textContent = `${reasonText(g.reason)} (${g.dates.length})`;
       li.lastChild.textContent = g.dates.map((d) => d.slice(8, 10) + '/' + d.slice(5, 7)).join(', ');
       return li;
     }));
